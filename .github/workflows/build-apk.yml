@@ -1,0 +1,51 @@
+name: Build Signed APK AmandaStudio
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js & Java 17
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Install Cordova & Buat Proyek Android
+        run: |
+          npm install -g cordova
+          cordova create app_build com.amandastudio.undanganku "UndanganKu"
+          rm -rf app_build/www/*
+          cp -r www/* app_build/www/
+          cd app_build
+          cordova platform add android
+
+      - name: Decode Keystore dari Secrets
+        run: |
+          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 --decode > app_build/amandastudio.keystore
+
+      - name: Compile Signed Release APK
+        run: |
+          cd app_build
+          cordova build android --release -- \
+            --keystore=amandastudio.keystore \
+            --storePassword=${{ secrets.KEYSTORE_PASSWORD }} \
+            --alias=${{ secrets.KEY_ALIAS }} \
+            --password=${{ secrets.KEY_PASSWORD }}
+
+      - name: Upload Signed APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: UndanganKu-Signed-APK
+          path: app_build/platforms/android/app/build/outputs/apk/release/app-release.apk
