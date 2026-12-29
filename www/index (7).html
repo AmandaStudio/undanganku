@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Undangan Otomatis - Pernikahan & Sunatan | AmandaStudio</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+<header>
+  <h1>Undangan Otomatis</h1>
+  <p>Spesialis Pernikahan &amp; Sunatan &bull; AmandaStudio &bull; Amanda Graphia</p>
+</header>
+
+<div class="container">
+
+  <div class="panel">
+    <div class="panel-title">
+      <span>Langkah 1: Desain, Template &amp; Font</span>
+      <span class="badge-tahap">100 Template &amp; 50 Font</span>
+    </div>
+    <div class="grid-2">
+      <div class="form-group">
+        <label for="jenisAcara">Jenis Acara Undangan</label>
+        <select id="jenisAcara" onchange="toggleFormAcara(); filterTemplate();">
+          <option value="pernikahan">Undangan Pernikahan (Walimatul Ursy)</option>
+          <option value="sunatan">Undangan Sunatan (Walimatul Khitan)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="pilihTemplate">Pilih Template Desain (50 Pilihan)</label>
+        <select id="pilihTemplate" onchange="renderUndangan()"></select>
+      </div>
+      <div class="form-group">
+        <label for="pilihFont">Pilih Model Font Undangan (50 Pilihan)</label>
+        <select id="pilihFont" onchange="renderUndangan()"></select>
+      </div>
+      <div class="form-group">
+        <label for="pilihOrnamen">Pilih Gaya Ornamen</label>
+        <select id="pilihOrnamen" onchange="renderUndangan()">
+          <option value="floral">Ornamen Sulur Klasik (Floral Gold)</option>
+          <option value="islamic">Ornamen Geometris Islami</option>
+          <option value="royal">Ornamen Mahkota &amp; Sudut Ukir</option>
+          <option value="minimalist">Bingkai Garis Ganda Minimalis</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title"><span>Langkah 2: Isi Data Undangan</span></div>
+
+    <div class="grid-2">
+      <div class="form-group">
+        <label for="inNamaTamu">Kepada Yth. (Nama Tamu Undangan)</label>
+        <input type="text" id="inNamaTamu" value="Bpk. Ahmad Fauzi &amp; Keluarga" oninput="renderUndangan()">
+      </div>
+      <div class="form-group">
+        <label for="inAlamatTamu">Alamat / Di Tempat (Label Depan)</label>
+        <input type="text" id="inAlamatTamu" value="Jl. Melati No. 12, Jakarta" oninput="renderUndangan()">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="inSalam">Salam Pembukaan</label>
+      <input type="text" id="inSalam" value="Assalamu'alaikum Warahmatullahi Wabarakatuh" oninput="renderUndangan()">
+    </div>
+
+    <div id="formPernikahan">
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="inPria">Nama Mempelai Pria</label>
+          <input type="text" id="inPria" value="Arya Wijaya" oninput="renderUndangan()">
+        </div>
+        <div class="form-group">
+          <label for="inOrtuPria">Nama Kedua Orang Tua Mempelai Pria</label>
+          <input type="text" id="inOrtuPria" value="Putra dari Bpk. Hendra Wijaya &amp; Ibu Sari" oninput="renderUndangan()">
+        </div>
+        <div class="form-group">
+          <label for="inWanita">Nama Mempelai Wanita</label>
+          <input type="text" id="inWanita" value="Shinta Lestari" oninput="renderUndangan()">
+        </div>
+        <div class="form-group">
+          <label for="inOrtuWanita">Nama Kedua Orang Tua Mempelai Wanita</label>
+          <input type="text" id="inOrtuWanita" value="Putri dari Bpk. Rahmat Hidayat &amp; Ibu Dewi" oninput="renderUndangan()">
+        </div>
+      </div>
+    </div>
+
+    <div id="formSunatan" style="display:none;">
+      <div class="grid-2">
+        <div class="form-group">
+          <label for="inAnakSunat">Nama Putra yang Dikhitan</label>
+          <input type="text" id="inAnakSunat" value="Muhammad Arkan Pratama" oninput="renderUndangan()">
+        </div>
+        <div class="form-group">
+          <label for="inOrtuSunat">Nama Kedua Orang Tua (Bapak &amp; Ibu)</label>
+          <input type="text" id="inOrtuSunat" value="Putra dari Bpk. Hendra &amp; Ibu Sari" oninput="renderUndangan()">
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="form-group">
+        <label for="inWaktu">Tanggal &amp; Waktu Acara</label>
+        <input type="text" id="inWaktu" value="Sabtu, 20 Mei 2026 &bull; Pukul 09.00 WIB" oninput="renderUndangan()">
+      </div>
+      <div class="form-group">
+        <label for="inLokasi">Lokasi &amp; Alamat Acara</label>
+        <input type="text" id="inLokasi" value="Gedung Sasana Kriya, Jakarta" oninput="renderUndangan()">
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="form-group">
+        <label for="inMaps">Link Google Maps (Untuk QR Code)</label>
+        <input type="text" id="inMaps" value="https://maps.google.com/?q=Gedung+Sasana+Kriya+Jakarta" oninput="renderUndangan()">
+      </div>
+      <div class="form-group">
+        <label for="inFoto">Unggah Foto (Opsional)</label>
+        <input type="file" id="inFoto" accept="image/*" onchange="uploadFoto(event)">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="inPenutup">Kalimat Penutup Undangan</label>
+      <textarea id="inPenutup" oninput="renderUndangan()">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu. Wassalamu'alaikum Warahmatullahi Wabarakatuh.</textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="inTurut">Turut Mengundang (Opsional)</label>
+      <textarea id="inTurut" oninput="renderUndangan()">Kel. Besar Bpk. Hendra Wijaya &bull; Kel. Besar Bpk. Rahmat Hidayat &bull; Segenap Panitia</textarea>
+    </div>
+
+    <button class="btn btn-primary" onclick="renderUndangan()">PERBARUI PRATINJAU UNDANGAN</button>
+  </div>
+
+  <div class="panel">
+    <div class="panel-title"><span>Pratinjau Undangan Asli (Sampul Depan &amp; Isi)</span></div>
+
+    <div id="area-cetak-pdf" class="preview-wrapper">
+      <div class="page-label">Halaman 1 &bull; Sampul Depan &amp; Label Tamu</div>
+      <div id="kartu-depan" class="kartu-undangan">
+        <div id="ornamen-depan"></div>
+        <div class="inner-frame">
+          <div>
+            <p id="outJudulSampul" class="judul-sampul">UNDANGAN PERNIKAHAN</p>
+            <div id="divider-atas" class="ornamen-divider"></div>
+          </div>
+
+          <div>
+            <img id="outFoto" class="foto-sampul" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><rect width='120' height='120' fill='%23E8CA86'/><text x='50%' y='56%' font-size='32' font-family='serif' text-anchor='middle' fill='%233B0914'>A &amp; S</text></svg>" alt="Foto">
+            <h2 id="outNamaSampul" class="nama-utama-sampul">Arya &amp; Shinta</h2>
+            <p id="outTanggalSampul" class="tanggal-sampul">Sabtu, 20 Mei 2026</p>
+          </div>
+
+          <div class="kotak-label-tamu">
+            <span class="label-kecil">Kepada Yth. Bapak/Ibu/Saudara/i:</span>
+            <div id="outNamaTamu" class="garis-tamu">Bpk. Ahmad Fauzi &amp; Keluarga</div>
+            <span class="label-kecil">Alamat / Di Tempat:</span>
+            <div id="outAlamatTamu" class="garis-tamu">Jl. Melati No. 12, Jakarta</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-label">Halaman 2 &bull; Isi Acara &amp; QR Code</div>
+      <div id="kartu-isi" class="kartu-undangan">
+        <div id="ornamen-isi"></div>
+        <div class="inner-frame">
+          <div>
+            <p id="outSalam" class="salam-pembuka">Assalamu'alaikum Warahmatullahi Wabarakatuh</p>
+            <p id="outPengantar" class="teks-pengantar">Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud menyelenggarakan acara pernikahan putra-putri kami:</p>
+          </div>
+
+          <div id="outBlokNama"></div>
+
+          <div class="box-acara">
+            <strong>Waktu &amp; Tempat Pelaksanaan:</strong><br>
+            <span id="outWaktu">Sabtu, 20 Mei 2026 &bull; Pukul 09.00 WIB</span><br>
+            <span id="outLokasi">Gedung Sasana Kriya, Jakarta</span>
+          </div>
+
+          <div>
+            <p id="outPenutup" class="teks-penutup"></p>
+            <div id="outTurutBox" class="box-turut-mengundang">
+              <strong>Turut Mengundang:</strong><br>
+              <span id="outTurut"></span>
+            </div>
+          </div>
+
+          <div class="qr-section">
+            <div id="qrcode"></div>
+            <div class="qr-info">
+              <strong>QR Code Lokasi &amp; Tamu</strong><br>
+              Scan menggunakan kamera HP untuk membuka navigasi Google Maps lokasi acara.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="btn btn-gold" onclick="unduhPDF()">Unduh PDF Siap Cetak (2 Halaman)</button>
+    <button class="btn btn-wa" onclick="kirimWhatsApp()">Bagikan Undangan ke WhatsApp</button>
+  </div>
+
+</div>
+
+<footer>
+  Dikembangkan oleh <strong>AmandaStudio &bull; Amanda Graphia</strong> &bull; Versi 2.0
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
