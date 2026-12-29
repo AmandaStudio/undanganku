@@ -1,4 +1,4 @@
-name: Build Signed APK AmandaStudio
+name: Build Signed APK Otomatis
 
 on:
   push:
@@ -34,17 +34,22 @@ jobs:
           cd app_build
           cordova platform add android
 
-      - name: Siapkan Keystore & build.json
+      - name: Buat Keystore & build.json Otomatis
         run: |
-          echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 --decode > app_build/amandastudio.keystore
+          keytool -genkey -v -keystore app_build/amandastudio.keystore \
+            -alias amanda_key \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass AmandaStudio2026 -keypass AmandaStudio2026 \
+            -dname "CN=AmandaStudio, OU=Amanda Graphia, O=AmandaStudio, L=Bekasi, ST=Jawa Barat, C=ID"
+
           cat << 'EOF' > app_build/build.json
           {
             "android": {
               "release": {
                 "keystore": "amandastudio.keystore",
-                "storePassword": "${{ secrets.KEYSTORE_PASSWORD }}",
-                "alias": "${{ secrets.KEY_ALIAS }}",
-                "password": "${{ secrets.KEY_PASSWORD }}",
+                "storePassword": "AmandaStudio2026",
+                "alias": "amanda_key",
+                "password": "AmandaStudio2026",
                 "keystoreType": ""
               }
             }
@@ -55,11 +60,13 @@ jobs:
         run: |
           cd app_build
           cordova build android --release --buildConfig=build.json
-          ls -la platforms/android/app/build/outputs/apk/release/
+          mkdir -p ../output_release
+          cp platforms/android/app/build/outputs/apk/release/*.apk ../output_release/UndanganKu-Signed.apk
+          cp amandastudio.keystore ../output_release/amandastudio.keystore
 
-      - name: Upload Signed APK
+      - name: Upload APK & Keystore
         uses: actions/upload-artifact@v4
         with:
-          name: UndanganKu-Signed-APK
-          path: app_build/platforms/android/app/build/outputs/apk/release/*.apk
+          name: Paket-Rilis-Amazon-Appstore
+          path: output_release/*
           if-no-files-found: error
