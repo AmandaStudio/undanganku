@@ -30,6 +30,8 @@ jobs:
           cp -r www/* app_build/www/
           cd app_build
           cordova platform add android
+          cordova plugin add cordova-plugin-file
+          cordova plugin add cordova-plugin-file-opener2
 
       - name: Buat Keystore & build.json Otomatis
         run: |
