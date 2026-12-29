@@ -56,7 +56,7 @@ jobs:
       - name: Compile Signed Release APK
         run: |
           cd app_build
-          cordova build android --release --buildConfig=build.json
+          cordova build android --release --packageType=apk --buildConfig=build.json
           mkdir -p ../output_release
           cp platforms/android/app/build/outputs/apk/release/*.apk ../output_release/UndanganKu-Signed.apk
           cp amandastudio.keystore ../output_release/amandastudio.keystore
